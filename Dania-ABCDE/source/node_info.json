@@ -1,0 +1,537 @@
+{
+ "SamplerCustom": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "add_noise",
+    "BOOLEAN"
+   ],
+   [
+    "noise_seed",
+    "INT"
+   ],
+   [
+    "cfg",
+    "FLOAT"
+   ],
+   [
+    "positive",
+    "CONDITIONING"
+   ],
+   [
+    "negative",
+    "CONDITIONING"
+   ],
+   [
+    "sampler",
+    "SAMPLER"
+   ],
+   [
+    "sigmas",
+    "SIGMAS"
+   ],
+   [
+    "latent_image",
+    "LATENT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "outnames": [
+   "output",
+   "denoised_output"
+  ]
+ },
+ "UNETLoader": {
+  "required": [
+   [
+    "unet_name",
+    "COMBO"
+   ],
+   [
+    "weight_dtype",
+    "COMBO"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "MODEL"
+  ],
+  "outnames": [
+   "MODEL"
+  ]
+ },
+ "EmptyLatentImage": {
+  "required": [
+   [
+    "width",
+    "INT"
+   ],
+   [
+    "height",
+    "INT"
+   ],
+   [
+    "batch_size",
+    "INT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT"
+  ],
+  "outnames": [
+   "LATENT"
+  ]
+ },
+ "CLIPTextEncode": {
+  "required": [
+   [
+    "text",
+    "STRING"
+   ],
+   [
+    "clip",
+    "CLIP"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "CONDITIONING"
+  ],
+  "outnames": [
+   "CONDITIONING"
+  ]
+ },
+ "VAEDecode": {
+  "required": [
+   [
+    "samples",
+    "LATENT"
+   ],
+   [
+    "vae",
+    "VAE"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "IMAGE"
+  ],
+  "outnames": [
+   "IMAGE"
+  ]
+ },
+ "CLIPLoader": {
+  "required": [
+   [
+    "clip_name",
+    "COMBO"
+   ],
+   [
+    "type",
+    "COMBO"
+   ]
+  ],
+  "optional": [
+   [
+    "device",
+    "COMBO"
+   ]
+  ],
+  "output": [
+   "CLIP"
+  ],
+  "outnames": [
+   "CLIP"
+  ]
+ },
+ "VAELoader": {
+  "required": [
+   [
+    "vae_name",
+    "COMBO"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "VAE"
+  ],
+  "outnames": [
+   "VAE"
+  ]
+ },
+ "SaveImage": {
+  "required": [
+   [
+    "images",
+    "IMAGE"
+   ],
+   [
+    "filename_prefix",
+    "STRING"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "IMAGE"
+  ],
+  "outnames": [
+   "images"
+  ]
+ },
+ "ImageScale": {
+  "required": [
+   [
+    "image",
+    "IMAGE"
+   ],
+   [
+    "upscale_method",
+    "COMBO"
+   ],
+   [
+    "width",
+    "INT"
+   ],
+   [
+    "height",
+    "INT"
+   ],
+   [
+    "crop",
+    "COMBO"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "IMAGE"
+  ],
+  "outnames": [
+   "IMAGE"
+  ]
+ },
+ "VAEEncodeTiled": {
+  "required": [
+   [
+    "pixels",
+    "IMAGE"
+   ],
+   [
+    "vae",
+    "VAE"
+   ],
+   [
+    "tile_size",
+    "INT"
+   ],
+   [
+    "overlap",
+    "INT"
+   ],
+   [
+    "temporal_size",
+    "INT"
+   ],
+   [
+    "temporal_overlap",
+    "INT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT"
+  ],
+  "outnames": [
+   "LATENT"
+  ]
+ },
+ "KSampler": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "seed",
+    "INT"
+   ],
+   [
+    "steps",
+    "INT"
+   ],
+   [
+    "cfg",
+    "FLOAT"
+   ],
+   [
+    "sampler_name",
+    "COMBO"
+   ],
+   [
+    "scheduler",
+    "COMBO"
+   ],
+   [
+    "positive",
+    "CONDITIONING"
+   ],
+   [
+    "negative",
+    "CONDITIONING"
+   ],
+   [
+    "latent_image",
+    "LATENT"
+   ],
+   [
+    "denoise",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT"
+  ],
+  "outnames": [
+   "LATENT"
+  ]
+ },
+ "VAEDecodeTiled": {
+  "required": [
+   [
+    "samples",
+    "LATENT"
+   ],
+   [
+    "vae",
+    "VAE"
+   ],
+   [
+    "tile_size",
+    "INT"
+   ],
+   [
+    "overlap",
+    "INT"
+   ],
+   [
+    "temporal_size",
+    "INT"
+   ],
+   [
+    "temporal_overlap",
+    "INT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "IMAGE"
+  ],
+  "outnames": [
+   "IMAGE"
+  ]
+ },
+ "LoraLoader": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "clip",
+    "CLIP"
+   ],
+   [
+    "lora_name",
+    "COMBO"
+   ],
+   [
+    "strength_model",
+    "FLOAT"
+   ],
+   [
+    "strength_clip",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "MODEL",
+   "CLIP"
+  ],
+  "outnames": [
+   "MODEL",
+   "CLIP"
+  ]
+ },
+ "KSamplerSelect": {
+  "required": [
+   [
+    "sampler_name",
+    "COMBO"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "SAMPLER"
+  ],
+  "outnames": [
+   "SAMPLER"
+  ]
+ },
+ "BetaSamplingScheduler": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "steps",
+    "INT"
+   ],
+   [
+    "alpha",
+    "FLOAT"
+   ],
+   [
+    "beta",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "SIGMAS"
+  ],
+  "outnames": [
+   "SIGMAS"
+  ]
+ },
+ "RandomNoise": {
+  "required": [
+   [
+    "noise_seed",
+    "INT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "NOISE"
+  ],
+  "outnames": [
+   "NOISE"
+  ]
+ },
+ "CFGGuider": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "positive",
+    "CONDITIONING"
+   ],
+   [
+    "negative",
+    "CONDITIONING"
+   ],
+   [
+    "cfg",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "GUIDER"
+  ],
+  "outnames": [
+   "GUIDER"
+  ]
+ },
+ "SamplerCustomAdvanced": {
+  "required": [
+   [
+    "noise",
+    "NOISE"
+   ],
+   [
+    "guider",
+    "GUIDER"
+   ],
+   [
+    "sampler",
+    "SAMPLER"
+   ],
+   [
+    "sigmas",
+    "SIGMAS"
+   ],
+   [
+    "latent_image",
+    "LATENT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "outnames": [
+   "output",
+   "denoised_output"
+  ]
+ },
+ "LatentUpscaleBy": {
+  "required": [
+   [
+    "samples",
+    "LATENT"
+   ],
+   [
+    "upscale_method",
+    "COMBO"
+   ],
+   [
+    "scale_by",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "LATENT"
+  ],
+  "outnames": [
+   "LATENT"
+  ]
+ },
+ "LoraLoaderModelOnly": {
+  "required": [
+   [
+    "model",
+    "MODEL"
+   ],
+   [
+    "lora_name",
+    "COMBO"
+   ],
+   [
+    "strength_model",
+    "FLOAT"
+   ]
+  ],
+  "optional": [],
+  "output": [
+   "MODEL"
+  ],
+  "outnames": [
+   "MODEL"
+  ]
+ }
+}

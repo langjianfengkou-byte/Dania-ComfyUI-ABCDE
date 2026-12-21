@@ -1,0 +1,29 @@
+达妮娅 A–E 线   |   白娅 & 黑娅   |   ComfyUI
+
+这是工作流和源文件包，不需要运行安装程序。请先完整解压。
+完整版约 9 GB，请使用支持 ZIP64 的工具（如 7-Zip），并保留 .dsh 文件夹。
+
+自己导入
+  1. 把 models 下的四个文件夹合并到已有 ComfyUI 的 models 目录。
+     已有同名文件不要直接覆盖。源码小包不含权重，请按 MODELS.txt 核对。
+  2. 刷新或重新启动 ComfyUI。
+  3. 把 workflows 中任意一个 JSON 拖进画布，修改绿色区域的场景描述，再运行。
+     White 是白娅，Black 是黑娅。图像会保存在输出目录的 Dania 子目录。
+
+交给有本机权限的 DeepSeek
+  用 DeepSeek Harness 打开解压后的 Dania-ABCDE 文件夹，发送这段话即可。
+
+  请阅读本目录的 README.md 和 .dsh/skills/dania-comfyui/SKILL.md。
+  在本机现有 ComfyUI 里安装这些模型和工作流，核对实际端口，
+  保留同名文件并报告冲突，执行 tools/comfy.py 的 --check 验证所有线路。
+  先不要画图，告诉我是否已经就绪。
+
+  安装完成后，用户可直接指定线路、形态和场景。
+  例如「用 C 线黑娅画一张窗边读书的竖图」。
+
+详细用法见 README.md，程序接口见 API.md。请勿把 api 目录当成画布模板目录。
+模型来源及使用条件见 NOTICE.txt 和 licenses 目录。本包不包含任何可用的聊天账号。
+
+视频样片与同款工作流
+  打开 Samples/00-画风对照.html 看图。剪视频取 Samples/4K 的十张横版图。
+  想直接使用样片配方，请拖 Samples/Reproduce/workflows 下对应 JSON 到 ComfyUI。

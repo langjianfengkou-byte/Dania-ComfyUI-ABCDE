@@ -1,0 +1,33 @@
+﻿达妮娅 A–E 线｜ComfyUI 模型清单
+白娅与黑娅 · 常用文生图
+
+A  Aesthetic
+B  Base
+C  3D
+D  柔光 CG
+E  动画光影
+
+以下路径相对于 ComfyUI/models/。相同文件只需放一份。
+共 16 个权重，11,308,852,918 字节（11.31 GB，约 10.53 GiB）。
+其中两份底模、一个文本编码器和一个 VAE 合计 9.81 GB，12 个 LoRA 合计 1.50 GB。
+仅列常用权重。鬼针草、特定旗袍、额外滑块与 4× 超分选件另计。
+这份清单不含模型、工作流或授权。下载和再分发时请核对各模型原作者的许可。
+
+适用线路    文件大小（字节）    相对路径
+A              4,182,230,656    diffusion_models/anima-aesthetic-v1.0.safetensors
+BCDE           4,182,218,328    diffusion_models/anima-base-v1.0.safetensors
+AB               138,662,176    loras/anima/anima-base-1-masterpiece-v51.safetensors
+AB               138,662,176    loras/anima/anima-highres-aesthetic-boost.safetensors
+AB                91,888,560    loras/anima/character/denia_anima_v1.safetensors
+AB                91,851,392    loras/anima/rendering_detailer_base10-000400.safetensors
+CDE               69,463,208    loras/anima/style/WUWA-in-game-v0.5.safetensors
+AB               221,830,688    loras/anima/style/YPuddin-FlatCuteStyle-Anima.safetensors
+AB                91,858,632    loras/anima/style/cunny_animaV1.0-000009.safetensors
+CDE              138,739,112    loras/anima/style/pure_skin_v1.safetensors   （仅白娅）
+AB               138,737,624    loras/anima/style/tsubasu_izumi_art_1a_anima-000048.safetensors
+AB                91,851,152    loras/anima/style/yusano_v5_step1500.safetensors
+CDE              193,050,800    loras/dania-wuwa040/@skintextureV1.safetensors
+CDE               91,867,072    loras/dania-wuwa040/denia_(wuthering_waves).safetensors
+ABCDE          1,192,135,096    text_encoders/qwen_3_06b_base.safetensors
+ABCDE            253,806,246    vae/qwen_image_vae.safetensors
+

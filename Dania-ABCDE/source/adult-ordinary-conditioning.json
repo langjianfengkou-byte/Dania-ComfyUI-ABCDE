@@ -1,0 +1,22 @@
+{
+  "nude-figure-study": {
+    "白": {
+      "suffix": ". Refined Japanese 2D anime fine-art nude figure drawing, clearly adult fictional woman age 27, museum life drawing, no clothing, calm and dignified, natural adult anatomy and relaxed posture, not posed for seduction, composition based on silhouette and soft light, fine line weight and muted layered painted shadows. deniawuwa, warm blush-pink curls, linked black paper-doll hairband, blue-gold temple ornament, violet iris with honey gold lowlights, quietly bright eyes and small closed-mouth smile. Natural unmarked hands and feet.",
+      "negative": "explicit sexual presentation, erotic pose, anatomical close-up, intimate detail, disfigured anatomy, lewd expression, clothing, bikini, lingerie, child, teen, chibi, unrealistic proportions, black skin markings, hand ornaments, chains, heavy outlines, distorted anatomy, extra limbs, duplicate figure, CGI, photorealism, text, crop, watermarks"
+    },
+    "黑": {
+      "suffix": ". Refined Japanese 2D anime fine-art nude figure drawing, clearly adult fictional woman age 27, museum life drawing, no clothing, calm and dignified, natural adult anatomy and relaxed posture, not posed for seduction, composition based on silhouette and soft light, fine line weight and muted layered painted shadows. deniawuwa, breakdownout, cool mauve-pink hair with silver-lilac ends, dark navy side ribbon, linked paper-doll hairband and small temple clip, dark raspberry eyes, composed serious expression and closed mouth. Natural unmarked hands and feet.",
+      "negative": "explicit sexual presentation, erotic pose, anatomical close-up, intimate detail, disfigured anatomy, lewd expression, clothing, bikini, lingerie, child, teen, chibi, unrealistic proportions, black skin markings, hand ornaments, chains, heavy outlines, distorted anatomy, extra limbs, duplicate figure, CGI, photorealism, text, crop, watermarks"
+    }
+  },
+  "clothed": {
+    "白": {
+      "suffix": ". deniawuwa, warm blush-pink curled hair, linked black paper-doll hairband, turquoise-gold temple clip, violet upper irises with honey gold below, alert warm eyes, small relaxed closed mouth smile. Solo adult woman in her late twenties, refined Japanese two-dimensional fashion illustration, natural shoulders and neck, believable hands, fine varying outline, gentle colored shadows and directional highlights following the fabric folds.",
+      "negative": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad proportions, bad hands, bad feet, extra fingers, fused fingers, extra limbs, extra toes, watermark, text, signature, logo, multiple girls, crowd, 1boy, nude, naked, nsfw, lingerie, explicit, sexual activity, wet clothes, see-through clothes, transparent clothes, bra visible through clothes, necklaces, chains, chest pendant, padlock, chest jewel, blue hands, gloves, glowing extremities, wide shoulders, duplicate props, photorealistic skin, realistic photograph, CGI, 3D render, plasticky skin, black wrist or leg markings, blue hands, chain, padlock, chest brooch, neck jewelry, thick flat outline, crowded accessories, multiple views, eyes closed, extra fingers"
+    },
+    "黑": {
+      "suffix": ". deniawuwa, breakdownout, cool lotus-pink hair with silver-lilac curled ends, short deep navy side ribbon, linked black paper-doll hairband, temple clip, deep berry-magenta eyes, calm serious expression and closed mouth, normal skin tone on hands and feet. Solo adult woman in her late twenties, refined Japanese two-dimensional fashion illustration, natural shoulders and neck, believable hands, fine varying outline, gentle colored shadows and directional highlights following the fabric folds.",
+      "negative": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad proportions, bad hands, bad feet, extra fingers, fused fingers, extra limbs, extra toes, watermark, text, signature, logo, multiple girls, crowd, 1boy, nude, naked, nsfw, lingerie, explicit, sexual activity, wet clothes, see-through clothes, transparent clothes, bra visible through clothes, necklaces, chains, chest pendant, padlock, chest jewel, blue hands, gloves, glowing extremities, wide shoulders, duplicate props, photorealistic skin, realistic photograph, CGI, 3D render, plasticky skin, black wrist or leg markings, blue hands, chain, padlock, chest brooch, neck jewelry, thick flat outline, crowded accessories, multiple views, eyes closed, extra fingers"
+    }
+  }
+}

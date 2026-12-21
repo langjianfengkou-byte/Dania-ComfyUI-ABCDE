@@ -1,0 +1,1082 @@
+{
+  "id": "bcaac048-3d4f-52b6-aeb5-323ba3168ffd",
+  "revision": 0,
+  "last_node_id": 900,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 120,
+      "type": "UNETLoader",
+      "pos": [
+        38,
+        98
+      ],
+      "size": [
+        404,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Anima  ·  扩散模型",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "anima-base-v1.0.safetensors",
+        "default"
+      ],
+      "color": "#213750",
+      "bgcolor": "#182637"
+    },
+    {
+      "id": 121,
+      "type": "CLIPLoader",
+      "pos": [
+        38,
+        313
+      ],
+      "size": [
+        404,
+        168
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Qwen  ·  文本编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "color": "#213750",
+      "bgcolor": "#182637"
+    },
+    {
+      "id": 122,
+      "type": "VAELoader",
+      "pos": [
+        38,
+        546
+      ],
+      "size": [
+        404,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "图像解码器  /  VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "color": "#213750",
+      "bgcolor": "#182637"
+    },
+    {
+      "id": 259,
+      "type": "EmptyLatentImage",
+      "pos": [
+        38,
+        711
+      ],
+      "size": [
+        404,
+        155
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "起始画布  ·  832 × 1152",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1152,
+        1
+      ],
+      "color": "#213750",
+      "bgcolor": "#182637"
+    },
+    {
+      "id": 175,
+      "type": "LatentUpscaleBy",
+      "pos": [
+        38,
+        931
+      ],
+      "size": [
+        404,
+        138
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "潜空间放大  ·  1.31×",
+      "properties": {
+        "Node name for S&R": "LatentUpscaleBy"
+      },
+      "widgets_values": [
+        "nearest-exact",
+        1.31
+      ],
+      "color": "#213750",
+      "bgcolor": "#182637"
+    },
+    {
+      "id": 187,
+      "type": "LoraLoader",
+      "pos": [
+        518,
+        98
+      ],
+      "size": [
+        446,
+        152
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            5
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "皮肤纹理",
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "dania-wuwa040\\@skintextureV1.safetensors",
+        0.8,
+        0.8
+      ],
+      "color": "#493451",
+      "bgcolor": "#33253b"
+    },
+    {
+      "id": 188,
+      "type": "LoraLoader",
+      "pos": [
+        518,
+        315
+      ],
+      "size": [
+        446,
+        152
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "达妮娅  ·  角色",
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "dania-wuwa040\\denia_(wuthering_waves).safetensors",
+        0.88,
+        0.88
+      ],
+      "color": "#493451",
+      "bgcolor": "#33253b"
+    },
+    {
+      "id": 300,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        518,
+        532
+      ],
+      "size": [
+        446,
+        139
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "鸣潮实机画风",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "anima\\style\\WUWA-in-game-v0.5.safetensors",
+        0.3
+      ],
+      "color": "#493451",
+      "bgcolor": "#33253b"
+    },
+    {
+      "id": 301,
+      "type": "LoraLoader",
+      "pos": [
+        518,
+        736
+      ],
+      "size": [
+        446,
+        152
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11,
+            14
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            9,
+            10
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "肌理与光照",
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "anima\\style\\pure_skin_v1.safetensors",
+        0.4,
+        0.4
+      ],
+      "color": "#493451",
+      "bgcolor": "#33253b"
+    },
+    {
+      "id": 900,
+      "type": "Note",
+      "pos": [
+        1040,
+        98
+      ],
+      "size": [
+        604,
+        176
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "从这里开始",
+      "properties": {},
+      "widgets_values": [
+        "C 线  /  3D    ·    白娅\n\n替换正向词中「Standing beside」至「medium shot」这一段，保留其余角色和画风词。按 Ctrl + Enter 运行。\n换构图时可修改右侧的随机种子。"
+      ],
+      "color": "#52432b",
+      "bgcolor": "#382e20"
+    },
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1040,
+        339
+      ],
+      "size": [
+        604,
+        406
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "正向提示词  ·  修改场景描述",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "One adult woman wearing the requested outfit. Standing beside a sunlit library window, holding a closed green book with both hands, wearing a long ivory coat over a high-necked blue dress, gentle afternoon light, medium shot. masterpiece, best quality, denia haonvhai \\(wuthering waves\\), @skintexture. Adult Denia, natural warm ivory skin across arms and shoulders, long pink spiral curls with lavender-blue tips, two face-framing spiral curls, linked paper-doll hairband, a turquoise butterfly hairpin at the temple. (gently rounded clear eyes, radiant two-tone violet and honey gold irises, distinct dark pupils with two clear white catchlights, natural open eyelids:1.2), a playful knowing closed-mouth smile, looking at the viewer, a compact lower face, a short mouth-to-chin distance and a gently rounded chin, refined simple anime facial features, clean eyeliner. (Compact lower face with a gently rounded chin and a soft, continuous jaw curve:1.18). Wuthering Waves game character illustration. Follow the requested setting, action and framing. Soft bounced light, softly modeled facial planes, delicate nasal bridge and a small rounded nose tip, subtle ambient occlusion, cinematic game CG materials."
+      ],
+      "color": "#205042",
+      "bgcolor": "#193a34"
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1040,
+        810
+      ],
+      "size": [
+        604,
+        301
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "负向提示词",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(chain, necklace, chest jewel, gem necklace, brooch on chest, pendant chain:1.25), necklace, pendant chain, chest brooch, chest jewel, solid blue irises, solid cyan irises, pink glowing pupils, halo, chest sigil, blue arms, cutesy doll face, childlike proportions, oversized eyes, broad open smile, open mouth, hard cast shadow across nose and cheeks, split lighting, half-dark face, strong side spotlight, harsh highlights, cropped head, head filling the frame, extra fingers, distorted hands, busy background, blur, watermark, text, elongated lower face, overly pointed chin, squinting, nearly closed eyes, iris obscured by upper eyelid, glowing solid irises, washed-out pupils, inset portrait, floating face, facial close-up overlay, magnified eyes, second head, picture-in-picture, character sheet, collage, cut-in, (necklace, jewel chain, long pendant, strings of gems, jeweled bodice, dangling chest ornament, brooch:1.34), needle chin, V-shaped jaw, triangular lower face"
+      ],
+      "color": "#205042",
+      "bgcolor": "#193a34"
+    },
+    {
+      "id": 126,
+      "type": "CFGGuider",
+      "pos": [
+        1720,
+        98
+      ],
+      "size": [
+        333,
+        160
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "提示词引导",
+      "properties": {
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        4
+      ],
+      "color": "#4a3c25",
+      "bgcolor": "#342b20"
+    },
+    {
+      "id": 124,
+      "type": "RandomNoise",
+      "pos": [
+        1720,
+        323
+      ],
+      "size": [
+        333,
+        119
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "随机种子",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        123476,
+        "fixed"
+      ],
+      "color": "#4a3c25",
+      "bgcolor": "#342b20"
+    },
+    {
+      "id": 123,
+      "type": "KSamplerSelect",
+      "pos": [
+        1720,
+        507
+      ],
+      "size": [
+        333,
+        94
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "采样方法",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "dpmpp_2m_sde_gpu"
+      ],
+      "color": "#4a3c25",
+      "bgcolor": "#342b20"
+    },
+    {
+      "id": 125,
+      "type": "BetaSamplingScheduler",
+      "pos": [
+        1720,
+        666
+      ],
+      "size": [
+        333,
+        152
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "噪声调度",
+      "properties": {
+        "Node name for S&R": "BetaSamplingScheduler"
+      },
+      "widgets_values": [
+        20,
+        0.5,
+        0.7
+      ],
+      "color": "#4a3c25",
+      "bgcolor": "#342b20"
+    },
+    {
+      "id": 128,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1720,
+        883
+      ],
+      "size": [
+        333,
+        185
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 15
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "高级采样",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#4a3c25",
+      "bgcolor": "#342b20"
+    },
+    {
+      "id": 127,
+      "type": "VAEDecode",
+      "pos": [
+        2129,
+        98
+      ],
+      "size": [
+        500,
+        99
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "VAE 解码",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#333e62",
+      "bgcolor": "#222d45"
+    },
+    {
+      "id": 27,
+      "type": "SaveImage",
+      "pos": [
+        2129,
+        262
+      ],
+      "size": [
+        500,
+        717
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "title": "保存到 output / Dania",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Dania/C-White-final"
+      ],
+      "color": "#333e62",
+      "bgcolor": "#222d45"
+    }
+  ],
+  "links": [
+    [
+      1,
+      259,
+      0,
+      175,
+      0,
+      "LATENT"
+    ],
+    [
+      2,
+      120,
+      0,
+      187,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      121,
+      0,
+      187,
+      1,
+      "CLIP"
+    ],
+    [
+      4,
+      187,
+      0,
+      188,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      187,
+      1,
+      188,
+      1,
+      "CLIP"
+    ],
+    [
+      6,
+      188,
+      0,
+      300,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      300,
+      0,
+      301,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      188,
+      1,
+      301,
+      1,
+      "CLIP"
+    ],
+    [
+      9,
+      301,
+      1,
+      2,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      301,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      11,
+      301,
+      0,
+      126,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      2,
+      0,
+      126,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      3,
+      0,
+      126,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      301,
+      0,
+      125,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      124,
+      0,
+      128,
+      0,
+      "NOISE"
+    ],
+    [
+      16,
+      126,
+      0,
+      128,
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      123,
+      0,
+      128,
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      125,
+      0,
+      128,
+      3,
+      "SIGMAS"
+    ],
+    [
+      19,
+      175,
+      0,
+      128,
+      4,
+      "LATENT"
+    ],
+    [
+      20,
+      128,
+      0,
+      127,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      122,
+      0,
+      127,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      127,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   底模与编码",
+      "bounding": [
+        20,
+        0,
+        440,
+        1095
+      ],
+      "color": "#557fa7",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   角色与画风",
+      "bounding": [
+        500,
+        0,
+        482,
+        914
+      ],
+      "color": "#a57caf",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03   编辑画面",
+      "bounding": [
+        1022,
+        0,
+        640,
+        1137
+      ],
+      "color": "#48a492",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04   采样设置",
+      "bounding": [
+        1702,
+        0,
+        369,
+        1094
+      ],
+      "color": "#bb904c",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05   解码与出图",
+      "bounding": [
+        2111,
+        0,
+        536,
+        1005
+      ],
+      "color": "#758eca",
+      "font_size": 23,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.56,
+      "offset": [
+        16,
+        45
+      ]
+    }
+  },
+  "version": 0.4
+}

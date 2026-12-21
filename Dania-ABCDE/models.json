@@ -1,0 +1,98 @@
+[
+  {
+    "path": "models/diffusion_models/anima-aesthetic-v1.0.safetensors",
+    "bytes": 4182230656,
+    "sha256": "368aad0a7bdf33ed1571f4664466e0f25768ed8dc7d706697af46ab8c183bf41",
+    "lines": "A"
+  },
+  {
+    "path": "models/diffusion_models/anima-base-v1.0.safetensors",
+    "bytes": 4182218328,
+    "sha256": "bd43b7cffe1ed1153d9c41e7beb2f18cb1273eafbaa3af3edd6a173dc90a006e",
+    "lines": "BCDE"
+  },
+  {
+    "path": "models/loras/anima/anima-base-1-masterpiece-v51.safetensors",
+    "bytes": 138662176,
+    "sha256": "b330b46df1c71e4409d7b60ecf45df4ee26310fa914c398226c7800cc2912936",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/anima-highres-aesthetic-boost.safetensors",
+    "bytes": 138662176,
+    "sha256": "db5b2dcc4e1afa215058b7a85fb9377124c2e9aabd48c25e595af7199207c299",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/character/denia_anima_v1.safetensors",
+    "bytes": 91888560,
+    "sha256": "866b8630e81949da9b9aaa1f26e62c39af79113cac7f52c0b7995f1b3c88e43b",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/rendering_detailer_base10-000400.safetensors",
+    "bytes": 91851392,
+    "sha256": "3891aadf5b06f6ec0df4c543c081183636a7ae66e1c17077fa8a2badb7265ed6",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/style/WUWA-in-game-v0.5.safetensors",
+    "bytes": 69463208,
+    "sha256": "206ee2b289bf93a081c5c01343f503d60c9be146019d52819aaebac5a4a8d73a",
+    "lines": "CDE"
+  },
+  {
+    "path": "models/loras/anima/style/YPuddin-FlatCuteStyle-Anima.safetensors",
+    "bytes": 221830688,
+    "sha256": "2355b1e686a38a9a9caf58e3203438f6012952685998c1cf417e966095f1d237",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/style/cunny_animaV1.0-000009.safetensors",
+    "bytes": 91858632,
+    "sha256": "d53561d734a92384dfd15df672ad1d6f38e478aa1be28d1bc7c322a03d3cbd84",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/style/pure_skin_v1.safetensors",
+    "bytes": 138739112,
+    "sha256": "5196eeb3fce2e2ae044dc931cce6291f1e888225791d65bf7d3608b4877d8911",
+    "lines": "CDE"
+  },
+  {
+    "path": "models/loras/anima/style/tsubasu_izumi_art_1a_anima-000048.safetensors",
+    "bytes": 138737624,
+    "sha256": "e6d1c18f5abc26720bbc01483d509dd12af3db19cee9e9c9e1eb4d88376b1c2c",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/anima/style/yusano_v5_step1500.safetensors",
+    "bytes": 91851152,
+    "sha256": "3d7f52f4807e06f65b9e0d44accdeb1a1f397c72325b7076515f012666f890b5",
+    "lines": "AB"
+  },
+  {
+    "path": "models/loras/dania-wuwa040/@skintextureV1.safetensors",
+    "bytes": 193050800,
+    "sha256": "370281ca31b10a3f3bbda6e5f9e26f773b80296ba432a70967566d0beb926968",
+    "lines": "CDE"
+  },
+  {
+    "path": "models/loras/dania-wuwa040/denia_(wuthering_waves).safetensors",
+    "bytes": 91867072,
+    "sha256": "1567817c20bf6f773f170f74fd45a64f45320e78cb6b22e203909bd484e35541",
+    "lines": "CDE"
+  },
+  {
+    "path": "models/text_encoders/qwen_3_06b_base.safetensors",
+    "bytes": 1192135096,
+    "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+    "lines": "ABCDE"
+  },
+  {
+    "path": "models/vae/qwen_image_vae.safetensors",
+    "bytes": 253806246,
+    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+    "lines": "ABCDE"
+  }
+]

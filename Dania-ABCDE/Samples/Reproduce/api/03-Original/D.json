@@ -1,0 +1,247 @@
+{
+  "2": {
+    "inputs": {
+      "text": "One adult woman wearing the requested outfit. Solo adult Denia in her original Wuthering Waves costume, standing front-facing on a sunlit stone terrace with a distant sky-blue sea and pale roses. Pale icy blue pinstriped corset bodice, small blue bow with a gold and turquoise brooch, layered blue-white high-low skirt with dark navy ruffles and long rose-pink tails. A small dark plush teddy bear charm clipped to her waist. Detached flared pink gradient bell sleeves with white fur upper bands, red gloves, black bow shoes. Long pink to lavender spiral curls, butterfly hair ornament, linked black headband, violet-gold eyes. Relaxed arms, poised smile, full-length, eye level, room above head and below feet.. high detail 3D Wuthering Waves cutscene, lustrous individual hair strands, soft ambient occlusion, crisp focus. masterpiece, best quality, denia haonvhai \\(wuthering waves\\), @skintexture. Adult Denia, natural warm ivory skin across arms and shoulders, long pink spiral curls with lavender-blue tips, two face-framing spiral curls, linked paper-doll hairband, a turquoise butterfly hairpin at the temple. (gently rounded clear eyes, radiant two-tone violet and honey gold irises, distinct dark pupils with two clear white catchlights, natural open eyelids:1.2), a playful knowing closed-mouth smile, looking at the viewer, a compact lower face, a short mouth-to-chin distance and a gently rounded chin, (stylized game CG face, gentle volume in the cheeks, a softly raised nose bridge, a defined nose tip, two tiny subtle nostrils and delicate lips with a small highlight:1.23), clean eyeliner. (Compact lower face with a gently rounded chin and a soft, continuous jaw curve:1.18). Wuthering Waves game character illustration. Follow the requested setting, action and framing.",
+      "clip": [
+        "301",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "(chain, necklace, chest jewel, gem necklace, brooch on chest, pendant chain:1.25), necklace, pendant chain, chest brooch, chest jewel, (flat face, dot nose, missing nose, flat lips, flat coloring:1.23), solid blue irises, solid cyan irises, pink glowing pupils, halo, chest sigil, blue arms, cutesy doll face, childlike proportions, oversized eyes, broad open smile, open mouth, cropped head, head filling the frame, extra fingers, distorted hands, busy background, blur, watermark, text, elongated lower face, overly pointed chin, squinting, nearly closed eyes, iris obscured by upper eyelid, glowing solid irises, washed-out pupils, inset portrait, floating face, facial close-up overlay, magnified eyes, second head, picture-in-picture, character sheet, collage, cut-in, (necklace, jewel chain, long pendant, strings of gems, jeweled bodice, dangling chest ornament, brooch:1.34), needle chin, V-shaped jaw, triangular lower face",
+      "clip": [
+        "301",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  },
+  "27": {
+    "inputs": {
+      "filename_prefix": "Dania/D-White-final",
+      "images": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像"
+    }
+  },
+  "120": {
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "121": {
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "122": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "123": {
+    "inputs": {
+      "sampler_name": "dpmpp_2m_sde_gpu"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择"
+    }
+  },
+  "124": {
+    "inputs": {
+      "noise_seed": 3105827791
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机噪波"
+    }
+  },
+  "125": {
+    "class_type": "BetaSamplingScheduler",
+    "inputs": {
+      "model": [
+        "301",
+        0
+      ],
+      "steps": 20,
+      "alpha": 0.5,
+      "beta": 0.7
+    }
+  },
+  "126": {
+    "inputs": {
+      "cfg": 4,
+      "model": [
+        "301",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG引导器"
+    }
+  },
+  "127": {
+    "inputs": {
+      "samples": [
+        "128",
+        0
+      ],
+      "vae": [
+        "122",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "128": {
+    "inputs": {
+      "noise": [
+        "124",
+        0
+      ],
+      "guider": [
+        "126",
+        0
+      ],
+      "sampler": [
+        "123",
+        0
+      ],
+      "sigmas": [
+        "125",
+        0
+      ],
+      "latent_image": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）"
+    }
+  },
+  "175": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "scale_by": 1.31,
+      "samples": [
+        "259",
+        0
+      ]
+    },
+    "class_type": "LatentUpscaleBy",
+    "_meta": {
+      "title": "缩放Latent（比例）"
+    }
+  },
+  "187": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "120",
+        0
+      ],
+      "clip": [
+        "121",
+        0
+      ],
+      "lora_name": "dania-wuwa040\\@skintextureV1.safetensors",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    }
+  },
+  "188": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "187",
+        0
+      ],
+      "clip": [
+        "187",
+        1
+      ],
+      "lora_name": "dania-wuwa040\\denia_(wuthering_waves).safetensors",
+      "strength_model": 0.88,
+      "strength_clip": 0.88
+    }
+  },
+  "259": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 832,
+      "height": 1152,
+      "batch_size": 1
+    }
+  },
+  "300": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "188",
+        0
+      ],
+      "lora_name": "anima\\style\\WUWA-in-game-v0.5.safetensors",
+      "strength_model": 0.3
+    }
+  },
+  "301": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "anima\\style\\pure_skin_v1.safetensors",
+      "strength_model": 0.4,
+      "strength_clip": 0.4,
+      "model": [
+        "300",
+        0
+      ],
+      "clip": [
+        "188",
+        1
+      ]
+    }
+  }
+}

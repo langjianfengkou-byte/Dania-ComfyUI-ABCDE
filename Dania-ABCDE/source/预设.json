@@ -1,0 +1,122 @@
+{
+  "defaultPreset": "E",
+  "fullBodyPreset": "S2",
+  "roleTerms": [
+    "deniawuwa"
+  ],
+  "negative": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad proportions, bad hands, bad feet, extra fingers, fused fingers, extra limbs, extra toes, watermark, text, signature, logo, multiple girls, crowd, 1boy, nude, naked, nsfw, lingerie, explicit, sexual activity, wet clothes, see-through clothes, transparent clothes, bra visible through clothes",
+  "presets": {
+    "E": {
+      "positiveTerms": [],
+      "negativeTerms": [],
+      "loraStrengths": {},
+      "ageSlider": null
+    },
+    "T": {
+      "positiveTerms": [
+        "adult woman in her mid-twenties",
+        "natural adult anime facial proportions",
+        "moderately sized almond-shaped eyes",
+        "softly defined cheekbones",
+        "slightly longer midface",
+        "gently defined jawline"
+      ],
+      "negativeTerms": [
+        "oversized doll eyes",
+        "babyface",
+        "chibi proportions"
+      ],
+      "loraStrengths": {}
+    },
+    "W": {
+      "positiveTerms": [],
+      "negativeTerms": [],
+      "loraStrengths": {
+        "52": [
+          0.2,
+          0.2
+        ]
+      }
+    },
+    "TW": {
+      "positiveTerms": [
+        "adult woman in her mid-twenties",
+        "natural adult anime facial proportions",
+        "moderately sized almond-shaped eyes",
+        "softly defined cheekbones",
+        "slightly longer midface",
+        "gently defined jawline"
+      ],
+      "negativeTerms": [
+        "oversized doll eyes",
+        "babyface",
+        "chibi proportions"
+      ],
+      "loraStrengths": {
+        "52": [
+          0.2,
+          0.2
+        ]
+      }
+    },
+    "S": {
+      "positiveTerms": [
+        "mature female",
+        "young adult woman",
+        "oval face",
+        "balanced facial proportions"
+      ],
+      "negativeTerms": [
+        "chibi",
+        "babyface",
+        "oversized doll eyes",
+        "childlike proportions",
+        "split screen",
+        "comic panels",
+        "repeated character"
+      ],
+      "loraStrengths": {
+        "52": [
+          0.2,
+          0.2
+        ],
+        "53": [
+          0.35,
+          0.35
+        ]
+      }
+    },
+    "S2": {
+      "positiveTerms": [
+        "mature female",
+        "young adult woman",
+        "oval face",
+        "balanced facial proportions",
+        "natural adult body proportions",
+        "proportionate head and shoulders",
+        "balanced torso and leg lengths"
+      ],
+      "negativeTerms": [
+        "chibi",
+        "babyface",
+        "oversized doll eyes",
+        "childlike proportions",
+        "split screen",
+        "comic panels",
+        "repeated character",
+        "oversized head",
+        "stubby limbs"
+      ],
+      "loraStrengths": {
+        "52": [
+          0.2,
+          0.2
+        ],
+        "53": [
+          0.35,
+          0.35
+        ]
+      }
+    }
+  }
+}

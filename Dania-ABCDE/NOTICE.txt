@@ -1,0 +1,7 @@
+The CircleStone Model is licensed by CircleStone Labs LLC under the CircleStone Non-Commercial License. Copyright CircleStone Labs LLC.
+IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
+
+License and required terms: licenses/Anima-LICENSE.md
+https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md
+
+Weights in the full edition are byte-for-byte copies. The source-only edition does not include model weights. See licenses/SOURCES.md for third-party information.
